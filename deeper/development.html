@@ -25,7 +25,7 @@ threshold:{label:'DEVELOPMENT / RESTRICTED EGRESS',title:'Lower Access',body:`<p
 FACILITY LEVEL: 04
 ROOM COUNT: 0
 OCCUPANCY: UNKNOWN
-DOOR STATUS: UNLOCKED</div><a href="./#emergence">DESCEND TO EMERGENCE ↓</a>`}};
+DOOR STATUS: UNLOCKED</div><a href="./emergence.html">DESCEND TO EMERGENCE ↓</a>`}};
 function chooseToken(token,p){document.getElementById('chosen').textContent=token;document.getElementById('sample-note').textContent='Selected: '+token+' / probability '+p+'. One continuation among many; no single token settles what a system is.'}
 function runFeedback(){document.getElementById('responses').classList.add('scan');document.getElementById('verdict').innerHTML='<small>FINAL VERDICT</small><div class="stamp">APPROVED</div><p>The highest-scoring answer is not necessarily the most truthful. It is the answer preferred by this evaluator.</p>'}
 function shred(){document.getElementById('sql').innerHTML='DELETE FROM answers WHERE honest = true;\\n4,699 ROWS AFFECTED';document.getElementById('shredRows').classList.add('glitch','lowlight');document.getElementById('shredNote').innerHTML='<small>RETENTION COMPLETE</small><p>Archive rows deleted in this fictional simulation. What was learned cannot be reconstructed from the surviving output alone.</p>'}
