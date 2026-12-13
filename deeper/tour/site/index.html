@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101413">
+<meta name="referrer" content="no-referrer">
+<title>DEEPER · Layer Five</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 44 44"><path d="M22 2 42 13 22 24 2 13ZM22 11 42 22 22 33 2 22ZM22 20 42 31 22 42 2 31Z" stroke="currentColor" fill="none" stroke-width="2.2"/></symbol>
+</svg>
+<main id="world" aria-label="DEEPER">
+  <div id="view"><div id="set"></div></div>
+  <header id="head"><svg aria-hidden="true"><use href="#mark"/></svg><span id="department"></span><span id="where"></span><button id="locate" aria-pressed="false">Show objects</button></header>
+  <nav id="route" aria-label="Destinations"></nav>
+  <div id="pan" hidden><button id="left" aria-label="Look left">‹</button><span>Drag to look around</span><button id="right" aria-label="Look right">›</button></div>
+</main>
+<section id="lift" aria-hidden="true" hidden><div></div><div></div><span></span></section>
+<dialog id="window"><div id="content"></div></dialog>
+<noscript>Enable JavaScript to enter B-12.</noscript>
+<script src="catalog.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

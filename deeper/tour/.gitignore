@@ -1,0 +1,5 @@
+tmp/
+__pycache__/
+DEEPER-preview.zip
+node_modules/
+room04-source/index.html

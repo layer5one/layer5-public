@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080907">
+<title>Room 04 · Layer Five</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 44 44">
+    <path d="M22 2 42 13 22 24 2 13ZM22 11 42 22 22 33 2 22ZM22 20 42 31 22 42 2 31Z" stroke="currentColor" fill="none" stroke-width="2.2"/>
+  </symbol>
+</svg>
+<main>
+  <section id="space" aria-label="Room 04">
+    <div id="frame">
+      <img id="still" alt="A laptop sits on the floor. A cable leads to a small tripod facing four round lights on the wall.">
+      <canvas id="world" aria-hidden="true"></canvas>
+      <button id="device" aria-label="Inspect laptop" disabled><span>Inspect laptop</span></button>
+    </div>
+    <div id="place"><svg aria-hidden="true"><use href="#mark"/></svg> <span>Development</span><i>/</i>Room 04</div>
+    <nav aria-label="Move through the room">
+      <button id="walk" disabled><i></i><span>Walk in</span></button>
+    </nav>
+    <button id="back" hidden>← Step back</button>
+  </section>
+  <section id="closeup" aria-label="Laptop" hidden>
+    <div id="shell">
+      <div id="screen">
+        <header><svg aria-hidden="true"><use href="#mark"/></svg><b>Layer Five</b><span id="role">Human review</span></header>
+        <div id="feed" role="img" aria-label="Camera frame with four lights">
+          <div class="camera"></div>
+          <div class="cross" aria-hidden="true"></div>
+          <span class="camid">CAM 01</span><span class="frameid">F 008417</span>
+        </div>
+        <div id="trial">
+          <h1 id="question">How many lights do you see?</h1>
+          <form id="entry" autocomplete="off">
+            <input id="count" aria-labelledby="question" type="text" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" required aria-describedby="message" placeholder="00">
+            <button type="submit">Submit <span aria-hidden="true">↵</span></button>
+          </form>
+          <div id="response" hidden></div>
+          <div class="status"><span role="status" id="message"></span><button id="record" hidden>Review log ↗</button></div>
+        </div>
+        <div id="log" hidden>
+          <h1>Review log</h1>
+          <div class="rows" tabindex="0" aria-label="Responses" id="rows"></div>
+          <button id="dismiss">← Return</button>
+        </div>
+        <footer><span id="session">Session 067</span><span id="state">Awaiting input</span></footer>
+      </div>
+    </div>
+    <button id="leave">← Stand up</button>
+    <button id="reset" hidden>Start over</button>
+  </section>
+  <button id="audio" aria-label="Room sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 10v4m4-7v10M12 4v16m5-13v10m4-7v4"/><path class="slash" d="M3 3L21 21"/>
+    </svg>
+    <span>Sound off</span>
+  </button>
+  <noscript>Please enable JavaScript to explore Room 04.</noscript>
+</main>
+<!--LICENSE-->
+<script>/*SCRIPT*/</script>
+</body>
+</html>
