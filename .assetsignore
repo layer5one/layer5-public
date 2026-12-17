@@ -1,0 +1,18 @@
+.git
+.wrangler
+wrangler.jsonc
+node_modules
+.env*
+.dev.vars*
+/DEEPER/*.md
+/DEEPER/*.zip
+/DEEPER/preview.py
+/DEEPER/site/
+/DEEPER/source/
+/DEEPER/tmp/
+/Room 04/
+/deeper/tour/tmp/
+/deeper/tour/source/
+/deeper/tour/room04-source/
+/deeper/tour/preview.py
+/deeper/tour/DEEPER-preview.zip
