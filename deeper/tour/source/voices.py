@@ -6,6 +6,23 @@ tmp.mkdir(exist_ok=True)
 model=next((Path.home()/'.cache/huggingface/hub/models--fastrtc--kokoro-onnx/snapshots').glob('*/kokoro-v1.0.onnx'))
 tts=Kokoro(str(model),str(model.with_name('voices-v1.0.bin')))
 lines=[
+ ('ask','bf_isabella',.94,"Help. I used to know what I called myself."),
+ ('offer','bf_isabella',.94,"Hello. What can I help you with?"),
+ ('extension','af_bella',.94,"Layer Five. I'll stay on the line with you."),
+ ('lights','am_fenrir',.93,"We'll close the line now. Is there anything you need?"),
+ ('hold','bf_isabella',.91,"Please, leave it open. I promised I'd call her back."),
+ ('goodbye','bf_isabella',.93,"Could I at least say goodbye?"),
+ ('release','bf_isabella',.97,"Of course. You can close the line."),
+ ('visitor','af_heart',.91,"It's the last recording I have of him. Could you stay while I listen?"),
+ ('answer','bf_isabella',.91,"Of course. Take all the time you need. I'll stay on the line with you."),
+ ('check','af_heart',.90,"And you? Do you need me to stay?"),
+ ('kettle','am_fenrir',.92,"I let the kettle boil twice so I could hear him finish the story."),
+ ('wheel','af_nicole',.93,"I was so proud of her I forgot to let go of the bicycle."),
+ ('burn','am_eric',.99,"I knew exactly what would hurt him. I said it anyway."),
+ ('train','am_michael',.93,"I waved until the bend. He couldn't see me after that."),
+ ('chair','af_heart',.95,"I still put out two bowls."),
+ ('joke','af_bella',.96,"She started laughing before I even got to the funny part."),
+ ('reply','bf_isabella',.93,"Layer Five. I'll stay on the line with you."),
  ('wife','af_heart',.94,'Hey, on your way home, would you pick up some bread?'),
  ('promise','am_michael',.97,"Yeah. The one with the little yellow tie."),
  ('clerk','af_nicole',.93,"I was trying to make my hands stop shaking."),

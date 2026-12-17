@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DEEPER · Layer Five</title>
+<a href="./#cell">Enter liminal</a>
+<script>
+const hash=location.hash.slice(1)
+const names={}
+location.replace('./#'+(Object.hasOwn(names,hash)?names[hash]:hash||'cell'))
+</script>
+</html>

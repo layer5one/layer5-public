@@ -1,3 +1,4 @@
 # The self-contained Room 04 bundle embeds Three.js, shaders and three images.
 # Review room04-source for edits to the scene.
 site/room04.html -text -diff linguist-generated=true
+site/floor.js -text -diff linguist-generated=true

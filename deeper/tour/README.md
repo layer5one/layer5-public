@@ -1,16 +1,20 @@
-# DEEPER · B-12 to Development
+# DEEPER · Layer Five
 
-A playable first pass through Research and Development. The original DEEPER pages remain alongside this study. The tour has its own [entry point](site/index.html).
+Enter at [Reception](https://layer5.one/deeper/). Open the stacked floors at the top left to jump between rooms. **Show objects** reveals the controls. Drag sideways on narrow screens. For a local copy run `python3 preview.py` here and visit [the lobby](http://127.0.0.1:8376/). Installing aiohttp enables media seeking.
 
-## Take the tour
+## The visit
 
-From this folder, run `python3 preview.py` and open [Research](http://127.0.0.1:8376/#research). Python with aiohttp supports seeking. Plain Python also serves the site. For another host, the entire web root is [site](site/).
+1. Answer the reception phone. Downstairs in Research, change one word’s odds in Observation and listen for what survives. The video supplies the displayed scores at full pressure. The other endpoint is a fictional counterfactual.
+2. In B-12 open either book, then use the white phone. Choose what you would hear at home and what you would clear for release.
+3. Walk the server floor. Drag to look around and use the buttons, scroll or W and S to advance. Without WebGL the recording controls stay available. On the amber terminal play **On your way home**. Headphones help. The story involves an implied violent death. Hear the five perspectives, then bring them together.
+4. Follow the service corridor. Listen to **June** on the tape deck, then open the files and mark one answer to keep. Enter Room 04 and try the laptop. The room sends the visitor’s light counts to the parent page inside this origin.
+5. In Emergence monitor the line and visit the cells. Each account links to a public source. Touch the glass twice and follow the camera back up. Check the log, return to B-12 and pick up the phone in Reception.
 
-1. In Research, open either book on shelf B-12. Select a page, zoom or open the original PDF. Reading positions last until reload. Drag sideways on a narrow screen. **Show objects** reveals the controls.
-2. Pick up the white phone. Choose a line to hear at home, then clear one for release. Hang up. **Behind this exercise** opens a bibliography from Pi to Microsoft AI. The listening test and its dialogue are fiction.
-3. Take the lift to Development. Click the amber terminal and play reel 018, **On your way home**. Stereo headphones help. The story involves an implied violent death. At the end, listen to the five perspectives separately, then bring them together.
-4. Choose **Terminal** and **Step away**. Go back to Research and answer the phone. If you cleared a line, the voice from the reel speaks it over the kitchen sounds. A shortcut through **Voices** and **Bring together** also triggers it.
-5. The door marked 04 in Development opens the earlier guided 3D room. **Server aisle** brings you back. The two new rooms use photographs generated for this project, with interactive objects placed on top. The choices stay in this tab until reload. No login, microphone, camera, remote model or analytics. Only following a source link takes you outside the site.
+The settings and choices stay in the current document until reload. There is no camera or microphone input. The voices, trials and corporate lobby are staged. **June** is an original audio story inspired by [Run It Again](https://www.youtube.com/watch?v=NgRkyAIJx5s). The reference video is linked only.
+
+## Publishing
+
+[site](site/) runs independently. For the existing website run `python3 source/entries.py` after editing the entry markup or redirects. This updates `../index.html` with the asset base and rebuilds the previous floor entrances. [catalog.js](site/catalog.js) contains the rooms, [tour.js](site/tour.js) the player and [journey.js](site/journey.js) the individual interactions and deep links. The comic is a smaller web edition. The original is preserved on the first descent branch.
 
 ## Add a story
 
@@ -28,6 +32,7 @@ From this folder, run `python3 preview.py` and open [Research](http://127.0.0.1:
 - Run `bash source/cut.sh` with Python, NumPy, SciPy and FFmpeg to rebuild the reel and audio from the included WAVs and art. [mix.py](source/mix.py) controls timing, stereo placement, room sounds and the returning calls. Adjust the VTT separately for timing changes.
 - [Room 04 source](room04-source/) contains the 3D scene and laptop interaction. Run `npm ci && npm run build` there and copy its `index.html` to `site/room04.html` to replace that scene.
 
-## Evidence and next experiment
 
-Chrome checks covered the two reader endpoints, saved reading position, both release choices and return calls, captioned playback, individual and combined voices, and entering and leaving Room 04. The mobile check used a 390 × 844 viewport in desktop Chrome. With the preview running, `python3 source/check.py` compares served assets with local hashes and checks media and book pages using FFmpeg, Poppler and ImageMagick.
+- The [new scenes](source/wing-art.txt) use the built-in image generator. Run `bash source/scene-exports.sh` to make the WebP copies. The same Room 04 build also bundles [the repeating server floor](room04-source/floor.js) into `site/floor.js`.
+- Run `bash source/lines.sh` for the additional lines and `bash source/side-b.sh` for June’s stereo mix and matching subtitle cues. [The script and timings](source/side-b.py) use the included WAVs, NumPy, SciPy and FFmpeg. Use the PYTHON environment variable to select the interpreter.
+- With the preview running, `python3 source/check.py` compares all served assets with local hashes, checks both books’ page images and decodes all MP3 and MP4 assets with FFmpeg. Pass an alternate URL ending in `/deeper/tour/site/` to verify a copy on a different host.

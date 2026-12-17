@@ -11,7 +11,18 @@ const txt=(id,s)=>$(id).textContent=s
 const pad=n=>String(n).padStart(2,'0')
 const pagePath=(book,i)=>'library/'+book.path+'/page-'+pad(i)+'.jpg'
 let current, drag, busy=false, offset=0, width=0, lastFocus, release, onKey, stopSound
-let ambient
+let ambient, sound=true
+const visit={counts:[],kept:null,discards:[],returns:false,home:null,heard:new Set(),reviewed:false}
+function silence(){
+  stopSound?.()
+  stopSound=null
+}
+$('sound').onclick=()=>{
+  sound=!sound
+  if(!sound)silence()
+  $('sound').setAttribute('aria-pressed',String(sound))
+  txt('sound',sound?'Sound on':'Sound off')
+}
 // Both decisions and callbacks live only for the current visit.
 const releases=new Map(), pending=new Map()
 let lastWidth=0
@@ -20,7 +31,7 @@ function cueCallback(reel){
   if(phone && releases.has(phone))pending.set(phone,reel)
 }
 function bell(freq,delay=0,volume=.038,d=.54){
-  if(!window.AudioContext)return
+  if(!sound||!window.AudioContext)return
   ambient ||= new AudioContext()
   if(ambient.state==='suspended')ambient.resume()
   const osc=ambient.createOscillator(),g=ambient.createGain(),at=ambient.currentTime+delay
@@ -32,6 +43,7 @@ function bell(freq,delay=0,volume=.038,d=.54){
 }
 function clip(name,whenDone=()=>{}){
   stopSound?.()
+  if(!sound){whenDone();return}
   const a=new Audio('media/'+name+'.mp3')
   a.onended=whenDone
   a.play().catch(()=>a.onended?.())
@@ -110,17 +122,26 @@ function locateOnTab(b){
   const r=b.getBoundingClientRect()
   if(r.left<0||r.right>innerWidth)pan(offset+(innerWidth-r.left-r.right)/2)
 }
-function scene(id){
+function scene(id,mode='push'){
+  clearTimeout(echoTimer)
+  txt('echo','')
+  if(id==='cell'||id==='reverse')visit.returns=true
+  if(id==='cell' && releases.has('companion'))cueCallback(reels[0])
   const loc=locations[id]
   current=id
-  history.replaceState(null,'','#'+id)
+  const hash='#'+id
+  if(location.hash!==hash)history[mode+'State'](null,'',location.pathname+location.search+hash)
+  world.dataset.room=id
+  world.classList.toggle('ascent',visit.returns)
   document.title=loc.label+' · DEEPER'
   world.classList.toggle('white',!!loc.light)
   txt('department',loc.number+' / '+loc.label)
-  txt('where',loc.note)
+  txt('where',(visit.returns?'↑  ':'')+loc.note)
   const photo=el('img','photo')
+  photo.fetchPriority='high'
   photo.src=loc.photo;photo.alt=loc.alt;photo.draggable=false
   set.replaceChildren(photo);$('route').replaceChildren()
+  drag=null
   for(const item of loc.objects){
     const [x,y,w,h]=item.box
     const ringing=item.kind==='phone' && pending.has(item.key)
@@ -153,15 +174,50 @@ function scene(id){
         set.append(wide)
       }
     }
+    if(!['book','console','phone'].includes(item.kind))b.append(el('i','point'))
     b.append(el('span','tag '+(x>80?'end':x<10?'start':''),label))
     set.append(b)
-    if(item.route){
-      const returning=item.kind==='lift'&&id!=='research'
-      if(returning)$('route').prepend(button('← '+item.route,doIt,'return'))
-      else $('route').append(button(item.route+' '+(item.kind==='lift'?'↓':'→'),doIt))
-    }
+  }
+  let path=loc.path
+  if(visit.returns){
+    path=({
+      hall:[['reverse','← Camera'],['@ledger','Rejected takes'],['development','Station ↑']],
+      development:[['hall','← Corridor'],['@console','Voices'],['cavern','Server floor ↑']],
+      cavern:[['development','← Station'],['@walk','Listen again'],['research','Research ↑']],
+      research:[['cavern','↓ Floor'],['@phone','Telephone'],['atrium','Atrium ↑']],
+      atrium:[['research','← B-12'],['@lab','Observation'],['lobby','Reception ↑']],
+      lobby:[['atrium','← Atrium'],['@line','Answer the phone'],['@end','Leave the building →']]
+    })[id]||path
+  }
+  for(const [target,title] of path){
+    let titleText=title
+    if(target==='@phone' && pending.has('companion'))titleText='Incoming call'
+    const navButton=button(titleText,()=>{if(!busy)go(target)},'direction')
+    $('route').append(navButton)
   }
   layout(true)
+  if(!reduce())photo.animate([{opacity:.2},{opacity:1}],{duration:440})
+  if(id==='research' && pending.has('companion'))clip('ring')
+  if(id==='lobby' && visit.returns)clip('ring')
+  if(id==='reverse')echo('CAM 01    /    SESSION 067')
+  if(id==='cell')echo('Your chair is still warm.')
+  if(id==='hall'&&!visit.returns)echo('A tape is still turning.')
+}
+let echoTimer
+function echo(text){
+  clearTimeout(echoTimer)
+  txt('echo',text)
+  echoTimer=setTimeout(()=>txt('echo',''),4400)
+}
+function go(target){
+  if(busy)return
+  if(target.startsWith('@')){
+    const kind=target.slice(1)
+    return actions[kind](locations[current].objects.find(o=>o.kind===kind)?.key)
+  }
+  closePanel()
+  if(target===current)return
+  return descend(target)
 }
 async function descend(id){
   busy=true
@@ -169,21 +225,27 @@ async function descend(id){
   const d=$('lift'),readout=d.querySelector('span')
   readout.textContent=locations[current].number
   const img=new Image();img.src=locations[id].photo
-  if(!reduce()){
+  const elevator=locations[current].number!==locations[id].number && !['cell','reverse'].includes(id)
+  if(!reduce() && elevator){
     d.hidden=false;d.getBoundingClientRect();d.classList.add('locked')
     bell(74,0,.032,.76)
     await wait(660)
   }
+  if(!elevator&&!reduce()){
+    bell(64,0,.028,.35)
+    await set.animate([{opacity:1},{opacity:0}],{duration:230,fill:'forwards'}).finished
+  }
   await Promise.race([img.decode().catch(()=>{}),wait(1250)])
+  set.getAnimations().forEach(a=>a.cancel())
   scene(id)
   readout.textContent=locations[id].number
-  if(!reduce()){
+  if(!reduce() && elevator){
     bell(790);bell(595,.21)
     await wait(525);d.classList.remove('locked');await wait(550)
   }
   d.hidden=true;d.classList.remove('locked');busy=false
   $('locate').focus({preventScroll:true})
-  if(set.querySelector('.ringing'))clip('ring')
+
 }
 const reading={}
 function openBook(id){
@@ -238,6 +300,7 @@ function call(id){
   const reel=pending.get(id), take=releases.get(id)
   pending.delete(id)
   const handset=set.querySelector('.phone.ringing')
+  if($('route').children[1])$('route').children[1].textContent='Telephone'
   const label=locations[current].objects.find(o=>o.kind==='phone'&&o.key===id).label
   handset.classList.remove('ringing')
   handset.setAttribute('aria-label',label)
@@ -280,6 +343,7 @@ function listeningTest(id){
       if(step<2){
         r.append(button(step?'Release':'Choose',()=>{
           if(step===1)releases.set(id,i)
+          else visit.home=i
           answers.push(i);render(false)
         },'pick'))
       }else{
@@ -321,6 +385,9 @@ function terminal(){
     if(reel.voices?.length)tape.append(button('Voices',()=>voices(reel)))
     box.append(tape)
   }
+  const more=el('div','tape')
+  more.append(el('small','','RECORDS FROM THE FLOOR'),button('Listen',()=>archive()))
+  box.append(more)
   const feet=el('footer','','> ');feet.append(el('span','cursor','▮'));box.append(feet)
   box.querySelector('button')?.focus()
 }
@@ -333,6 +400,7 @@ function film(reel){
     const cc=el('track');cc.kind='captions';cc.src=reel.captions;cc.srclang='en';cc.label='English';cc.default=true
     video.append(cc)
   }
+  video.muted=!sound
   root.append(video)
   let timeout
   function controls(){
@@ -377,13 +445,21 @@ function voices(reel){
     if(joined){cueCallback(reel);clip(audio)}else stopSound?.()
   },'amberButton')
   end.append(heading,quote,join,button('Replay film',()=>film(reel),'amberButton'))
+  end.append(button('Service corridor →',()=>go('hall'),'amberButton'))
   root.append(ch,end);join.focus({preventScroll:true})
 }
 function room(id){
   const data=rooms[id]
   const root=panel(data.title,'roomView')
   const f=el('iframe');f.title=data.title;f.src=data.src
-  const exit=button('← Server aisle',closePanel);exit.id='aisle'
+  const exit=button('← Corridor',closePanel);exit.id='aisle'
+  function log(e){
+    if(e.source!==f.contentWindow||e.origin!==location.origin||e.data?.type!=='room04')return
+    visit.counts=e.data.counts
+    visit.reviewed=true
+  }
+  window.addEventListener('message',log)
+  release=()=>window.removeEventListener('message',log)
   root.append(exit,f)
   f.onload=()=>{if(f.isConnected)f.focus()}
 }
@@ -394,5 +470,3 @@ window.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')$('left').click()
   if(e.key==='ArrowRight')$('right').click()
 })
-const initial=location.hash.slice(1)
-scene(Object.hasOwn(locations,initial)?initial:start)

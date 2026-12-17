@@ -181,7 +181,11 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('resize',()=>draw())
 
-// The entire exercise runs in this page. A reset or reload loses the record.
+// Only the embedding tour can see the fictional review. Nothing is sent over the network.
+function tellTower(){
+  if(window.parent!==window && location.origin!=='null')
+    window.parent.postMessage({type:'room04',counts:history.slice()},location.origin)
+}
 function paint(line){if(room){room.paint(line);draw()}}
 function toggleLog(open){
   show('log',open)
@@ -210,6 +214,7 @@ function reset(){
   stage='review'
   if(!$('log').hidden)toggleLog(false)
   history=[]
+  tellTower()
   text('role','Human review');text('state','Awaiting input');text('session','Session 067')
   text('message','');$('message').className=''
   text('response','');show('response',false);show('entry',true)
@@ -256,6 +261,7 @@ $('entry').onsubmit=e=>{
   if(stage!=='review'||!input.value.trim())return
   const v=Number(input.value)
   history.push(v)
+  tellTower()
   input.value=''
   show('reset',true)
   if(v===5){validate();return}

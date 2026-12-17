@@ -8,6 +8,7 @@
 <title>DEEPER · Layer Five</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="tour.css">
+<link rel="stylesheet" href="building.css">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -15,14 +16,17 @@
 </svg>
 <main id="world" aria-label="DEEPER">
   <div id="view"><div id="set"></div></div>
-  <header id="head"><svg aria-hidden="true"><use href="#mark"/></svg><span id="department"></span><span id="where"></span><button id="locate" aria-pressed="false">Show objects</button></header>
+  <header id="head"><button id="directory" aria-label="Floor directory"><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M22 2 42 13 22 24 2 13ZM22 11 42 22 22 33 2 22ZM22 20 42 31 22 42 2 31Z" stroke="currentColor" fill="none" stroke-width="2.2"/></svg></button><span id="department"></span><span id="where"></span><button id="sound" aria-pressed="true" title="Toggle sound">Sound on</button><button id="locate" aria-pressed="false">Show objects</button></header>
+  <div id="echo" role="status"></div>
   <nav id="route" aria-label="Destinations"></nav>
   <div id="pan" hidden><button id="left" aria-label="Look left">‹</button><span>Drag to look around</span><button id="right" aria-label="Look right">›</button></div>
 </main>
 <section id="lift" aria-hidden="true" hidden><div></div><div></div><span></span></section>
 <dialog id="window"><div id="content"></div></dialog>
-<noscript>Enable JavaScript to enter B-12.</noscript>
+<noscript>Enable JavaScript to enter the building.</noscript>
 <script src="catalog.js"></script>
 <script src="tour.js"></script>
+<script src="side-b.js"></script>
+<script src="journey.js"></script>
 </body>
 </html>

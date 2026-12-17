@@ -12,3 +12,8 @@ const page = template.replace('/*STYLE*/',()=>css)
   .replace('/*SCRIPT*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
   .replace('<!--LICENSE-->',()=>'<!-- Three.js\n'+license+'-->')
 await writeFile('index.html',page)
+
+// Keep the geometry off the critical path. The floor loads on its first visit.
+await build({entryPoints:['floor.js'],bundle:true,minify:true,target:'es2020',
+  legalComments:'inline',outfile:'../site/floor.js',
+  banner:{js:'/*! Three.js\n'+license+'*/'}})
