@@ -472,6 +472,8 @@ function arrive(){
   closePanel()
   const hash=location.hash.slice(1)
   let [id,open]=Object.hasOwn(routes,hash)?routes[hash]:[Object.hasOwn(locations,hash)?hash:start]
+  // The shell had seven vacant cells. Their bookmarks now open the register.
+  if(/^cell-(?:[6-9]|1[0-2])$/.test(hash)){id='tower';open=register}
   if(/^cell-[1-5]$/.test(hash)){id='tower';open=()=>record(Number(hash.at(-1))-1)}
   if(/^terminal-[1-4]$/.test(hash)){id='development';open=()=>[archive,()=>film(reels[0]),()=>voices(reels[0]),terminal][Number(hash.at(-1))-1]()}
   scene(id,'replace')
