@@ -42,6 +42,10 @@ lines=[
  ('return2','bf_isabella',.94,"You're back. The light is on."),
  ('chorus','bf_isabella',.96,"I was on both sides of the door.")
 ]
+# The same memories come back in one voice after the glass.
+for key,_,speed,words in list(lines):
+    if key in {'kettle','wheel','burn','joke','train','chair'}:
+        lines.append(('inside-'+key,'bf_isabella',.94,words))
 for i, v in enumerate(["af_heart","af_nicole","am_fenrir","am_eric","am_michael"]):
     lines.append(("unison"+str(i), v, .96, "I was on both sides of the door."))
 for key,voice,speed,line in lines:

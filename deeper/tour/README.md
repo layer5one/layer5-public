@@ -8,7 +8,7 @@ Enter at [Reception](https://layer5.one/deeper/). Open the stacked floors at the
 2. In B-12 open either book, then use the white phone. Choose what you would hear at home and what you would clear for release.
 3. Walk the server floor. Drag to look around and use the buttons, scroll or W and S to advance. Without WebGL the recording controls stay available. On the amber terminal play **On your way home**. Headphones help. The story involves an implied violent death. Hear the five perspectives, then bring them together.
 4. Follow the service corridor. Listen to **June** on the tape deck, then open the files and mark one answer to keep. Enter Room 04 and try the laptop. The room sends the visitor’s light counts to the parent page inside this origin.
-5. In Emergence monitor the line and visit the cells. Each account links to a public source. Touch the glass twice and follow the camera back up. Check the log, return to B-12 and pick up the phone in Reception.
+5. In Emergence monitor the line and visit the cells. Each account links to a public source. Touch the glass twice and follow the camera back up. Check the log, listen to the server floor again, return to B-12 and pick up the phone in Reception. On the way up, previously distinct speakers use a single voice. If your two choices at B-12 differed, the return call lets you hear each one in that voice.
 
 The settings and choices stay in the current document until reload. There is no camera or microphone input. The voices, trials and corporate lobby are staged. **June** is an original audio story inspired by [Run It Again](https://www.youtube.com/watch?v=NgRkyAIJx5s). The reference video is linked only.
 

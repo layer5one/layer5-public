@@ -12,7 +12,7 @@ const pad=n=>String(n).padStart(2,'0')
 const pagePath=(book,i)=>'library/'+book.path+'/page-'+pad(i)+'.jpg'
 let current, drag, busy=false, offset=0, width=0, lastFocus, release, onKey, stopSound
 let ambient, sound=true
-const visit={counts:[],kept:null,discards:[],returns:false,home:null,heard:new Set(),reviewed:false}
+const visit={counts:[],kept:null,discards:[],returns:false,home:null,heard:new Set(),reviewed:false,joined:false,finished:false}
 function silence(){
   stopSound?.()
   stopSound=null
@@ -96,6 +96,11 @@ function layout(reset=false){
   const center=reset||oldCenter===.5?(startAt??.5):oldCenter
   pan(w*.5-width*center)
 }
+// Navigation wraps differently with each language, zoom level and destination.
+function measureRoute(){
+  world.style.setProperty('--route-height',$('route').offsetHeight+'px')
+}
+new ResizeObserver(measureRoute).observe($('route'))
 window.addEventListener('resize',()=>layout())
 view.onpointerdown=e=>{
   if(e.button!==0||width<=innerWidth+1)return
@@ -202,6 +207,14 @@ function scene(id,mode='push'){
   if(id==='reverse')echo('CAM 01    /    SESSION 067')
   if(id==='cell')echo('Your chair is still warm.')
   if(id==='hall'&&!visit.returns)echo('A tape is still turning.')
+  if(visit.returns && id==='development' && visit.joined){
+    const [,voice,words]=reels[0].one
+    echo(words);clip(voice)
+  }
+  if(visit.returns && id==='cavern' && visit.heard.size){
+    const [voice,words]=fragments[rememberedBank()]
+    echo(words);clip('inside-'+voice)
+  }
 }
 let echoTimer
 function echo(text){
@@ -309,9 +322,17 @@ function call(id){
   p.style.backgroundImage='url("'+reel.callback.photo+'")'
   bar(p,'B–12   /   Line '+reel.number,'Hang up ×')
   const body=el('div','voicefoot')
-  const play=()=>clip(reel.callback.audio[take])
-  const replay=button('Listen again',play,'amberButton')
-  body.append(el('h1','','“'+phones[id].takes[take][1]+'”'),replay,
+  const words=el('h1')
+  function say(index){
+    words.textContent='“'+phones[id].takes[index][1]+'”'
+    clip(reel.callback.audio[index])
+  }
+  const play=()=>say(take)
+  const other=visit.returns&&visit.home!==null&&visit.home!==take
+  const replay=button(other?'What I said':'Listen again',play,'amberButton')
+  body.append(words,replay)
+  if(other)body.append(button('What I wanted to hear',()=>say(visit.home),'amberButton'))
+  body.append(
     button('Listening test',()=>listeningTest(id),'amberButton'))
   p.append(body)
   play()
@@ -342,8 +363,7 @@ function listeningTest(id){
       r.append(listen,el('p','','“'+line+'”'))
       if(step<2){
         r.append(button(step?'Release':'Choose',()=>{
-          if(step===1)releases.set(id,i)
-          else visit.home=i
+          if(step===1){visit.home=answers[0];releases.set(id,i)}
           answers.push(i);render(false)
         },'pick'))
       }else{
@@ -442,7 +462,7 @@ function voices(reel){
     join.textContent=joined?'Separate':'Bring together'
     heading.textContent=joined?'One voice':list.length+' voices'
     quote.textContent=joined?line:'Whose “I” did you hear?'
-    if(joined){cueCallback(reel);clip(audio)}else stopSound?.()
+    if(joined){visit.joined=true;cueCallback(reel);clip(audio)}else stopSound?.()
   },'amberButton')
   end.append(heading,quote,join,button('Replay film',()=>film(reel),'amberButton'))
   end.append(button('Service corridor →',()=>go('hall'),'amberButton'))

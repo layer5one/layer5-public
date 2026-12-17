@@ -12,11 +12,14 @@
 #route button{font:13px var(--mono)}
 #route button:first-child{margin-right:auto;margin-left:-10px}
 #route button:last-child{font-weight:bold}
-#pan{bottom:64px;gap:5px}
+#pan{bottom:var(--route-height,68px);gap:5px}
 #pan span,#pan button,#head span,#head button,#route button{text-shadow:0 0 9px var(--bg)}
 #head:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--bg),transparent)}
-#echo{position:absolute;z-index:2;pointer-events:none;bottom:13%;left:50%;translate:-50% 0;padding:10px 17px;color:#f1ebd6;background:#111715db;font:13px/1.4 var(--mono);max-width:84%;text-align:center}
+#echo{position:absolute;z-index:2;pointer-events:none;bottom:max(13%,calc(var(--route-height,68px) + 52px));width:max-content;left:50%;translate:-50% 0;padding:10px 17px;color:#f1ebd6;background:#111715db;font:13px/1.4 var(--mono);max-width:84%;text-align:center}
 #echo:empty{display:none}
+#world.ascent:is([data-room=development],[data-room=cavern]) #echo{font:clamp(19px,2vw,32px)/1.24 Georgia,serif;letter-spacing:-.02em;text-wrap:balance;background:#0c0e0bd9;max-width:min(82%,710px)}
+#world.ascent #echo{animation:resurface .7s ease both}
+@keyframes resurface{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
 .point{position:absolute;left:50%;top:50%;translate:-50% -50%;width:10px;height:10px;border-radius:100%;border:1px solid #fff8d4d1;background:#1721208a;box-shadow:0 0 0 4px #15242129,0 0 9px #0005;transition:scale .2s}
 .obj:hover .point,.reveal .point,.obj:focus-visible .point{scale:1.6;background:#fff7c3}
 #world .obj{cursor:pointer}
@@ -114,9 +117,6 @@
   #head #where{display:none}
   #route{padding:6px 10px max(6px,env(safe-area-inset-bottom));min-height:56px;gap:0;flex-wrap:wrap;justify-content:space-evenly}
   #route button{font:11px/1.2 var(--mono);margin:0!important;min-height:39px;padding:6px}
-  #pan{bottom:54px}
-  #world[data-room=hall] #pan{bottom:87px}
-  #world[data-room=hall] #echo{bottom:17%}
   .machine{margin:auto;width:88%;padding-block:4vh}
   .tapeRoom:after{background:#080704ad}
   .rail{min-height:37vh}

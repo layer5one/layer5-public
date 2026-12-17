@@ -72,8 +72,13 @@ function endVisit(){
     clip('reply')
     b.append(line('The person on the other end starts to cry.'),action('Stay on the line',()=>{
       silence()
-      b.replaceChildren(stamp('Line open'),title(''),line('You wait.'))
-      const timer=setTimeout(()=>{b.querySelector('h1').textContent='So do they.';bell(1180,0,.035,.3);bell(1710,.14,.025,.27)},3800)
+      const reply=title('')
+      b.replaceChildren(stamp('Line open'),line('You wait.'),reply)
+      const timer=setTimeout(()=>{
+        reply.textContent='So do they.'
+        if(visit.finished)reply.after(line('There’s still a little light on the ceiling.'))
+        bell(1180,0,.035,.3);bell(1710,.14,.025,.27)
+      },3800)
       release=()=>clearTimeout(timer)
       const home=el('a','ref','Leave the building ↗');home.href='/'
       b.append(action('Start a new visit',restart),action('Credits',credits),home)
@@ -94,7 +99,7 @@ function lab(){
     silence()
     i=n
     const v=fragments[i]
-    visit.heard.add(v[0])
+    hear(v[0])
     b.replaceChildren(stamp('Specimen '+pad(i+1)+'    /    Human speech'),title('“'+v[1]+'”'))
     const chart=el('canvas','traceChart')
     chart.width=1100;chart.height=182;chart.setAttribute('aria-hidden','true')
@@ -132,7 +137,7 @@ function lab(){
 function archive(){
   const b=page('03    /    Field recordings','oxide','← Terminal',terminal)
   b.append(stamp('Unlabelled speech'),title('Things we kept.'))
-  for(const [id,words] of fragments)b.append(pick('▷   '+words,()=>{visit.heard.add(id);clip(id)}))
+  for(const [id,words] of fragments)b.append(pick('▷   '+words,()=>{hear(id);clip(id)}))
   b.append(action('Play reel 018',()=>film(reels[0])))
 }
 function operations(section='bank'){
@@ -391,6 +396,13 @@ function mirror(){
   }else b.append(line(visit.reviewed?'The review was reset. No count remains.':'You left no count here.'))
   b.append(action(visit.returns?'Go back up ↑':'Go to Room 04',()=>visit.returns?go('hall'):room('alignment')))
 }
+function hear(id){
+  visit.heard.delete(id)
+  visit.heard.add(id)
+}
+function rememberedBank(){
+  return Math.max(0,fragments.findIndex(([id])=>id===Array.from(visit.heard).at(-1)))
+}
 function walk(){
   const root=panel('The server floor','aisles')
   const top=bar(root,'03    /    Server floor','← Catwalk')
@@ -398,14 +410,15 @@ function walk(){
   const rail=el('div','walkPanel')
   const tel=stamp('Bank 01'),words=title(''),prompt=el('small','fine','Drag to look around   /   W and S to walk')
   const actionsRow=el('div','actionsRow')
-  let floor=null,k=0
+  let floor=null,k=visit.returns?rememberedBank():0
   function listen(change=0){
     k+=change
     const i=(k%fragments.length+fragments.length)%fragments.length
     const [id,remark]=fragments[i]
-    tel.textContent='Bank '+String(14732+k).padStart(5,'0')+'    /    Human corpus'
-    words.textContent='“'+remark+'”'
-    visit.heard.add(id);clip(id)
+    tel.textContent='Bank '+String(14732+k).padStart(5,'0')+(visit.returns?'    /    My voice':'    /    Human corpus')
+    words.textContent=visit.returns?remark:'“'+remark+'”'
+    if(!visit.returns)hear(id)
+    clip(visit.returns?'inside-'+id:id)
     if(change)floor?.step(change)
   }
   const advance=action('Walk forward',()=>listen(1))
